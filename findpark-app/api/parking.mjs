@@ -61,8 +61,8 @@ async function fetchPage(kind, region, key, pageNo) {
   const url = new URL(BASE + kind + '_v1');
 
   url.searchParams.set('serviceKey', key);
-  url.searchParams.set('format', '2');
-  url.searchParams.set('numOfRows', String(ROWS));
+  url.searchParams.set('format', kind === 'PrkRealtimeInfo' ? '1' : '2');
+  url.searchParams.set('numOfRows', kind === 'PrkRealtimeInfo' ? '10' : String(ROWS));
   url.searchParams.set('pageNo', String(pageNo));
   url.searchParams.set('sidoCd', region.slice(0, 2));
   url.searchParams.set('sigunguCd', region);
