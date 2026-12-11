@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102b46">
+<title>FindPark | 목적지 주변 주차 찾기</title>
+<style>
+:root{--navy:#102b46;--blue:#2463eb;--sky:#eaf1ff;--ink:#172334;--muted:#64748b;--line:#e4eaf1;--bg:#f5f7fb;--green:#0d9b72;--amber:#b7791f}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,-apple-system,BlinkMacSystemFont,"Noto Sans KR",sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--navy);color:white;padding:18px max(22px,calc((100% - 1120px)/2));display:flex;align-items:center;justify-content:space-between}
+.brand{font-weight:850;font-size:22px;letter-spacing:-.6px}.brand span{color:#83b4ff}.tag{font-size:12px;color:#cbd5e1}
+main{max-width:1120px;margin:34px auto;padding:0 22px}.hero{background:linear-gradient(120deg,#102b46,#1b4770);color:white;border-radius:22px;padding:34px;box-shadow:0 14px 35px #102b461c}
+.eyebrow{font-size:12px;letter-spacing:1.4px;color:#a9caff;font-weight:700}.hero h1{font-size:clamp(26px,4vw,38px);line-height:1.25;margin:12px 0}.hero p{color:#d8e5f4;margin:0 0 24px}
+.search{display:flex;gap:10px;max-width:720px}.search input{flex:1;min-width:0;border:0;border-radius:11px;padding:16px;font-size:15px;outline:none}.search button,.primary{border:0;background:#4b83f5;color:white;border-radius:11px;padding:0 24px;font-weight:750;cursor:pointer}.search button:hover,.primary:hover{background:#316ce7}
+.demo-note{font-size:12px;color:#d6e5ff;margin-top:12px}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:22px 0}.metric,.panel,.parking-card{background:white;border:1px solid var(--line);border-radius:16px;padding:18px}.metric small{color:var(--muted)}.metric strong{display:block;font-size:23px;margin-top:7px}
+.content{display:grid;grid-template-columns:1.35fr .85fr;gap:18px}.section-head{display:flex;justify-content:space-between;align-items:center;margin:0 0 14px}.section-head h2{font-size:19px;margin:0}.muted{color:var(--muted);font-size:12px}
+.cards{display:grid;gap:12px}.parking-card{display:flex;gap:15px;align-items:center}.spot{width:58px;height:58px;flex:0 0 58px;border-radius:14px;background:var(--sky);display:grid;place-items:center;color:var(--blue);font-size:23px;font-weight:800}.info{flex:1;min-width:0}.info h3{font-size:16px;margin:0 0 5px}.info p{font-size:12px;color:var(--muted);margin:0;line-height:1.6}.availability{font-size:14px;font-weight:800;white-space:nowrap}.available{color:var(--green)}.full{color:#d34d4d}.unknown{color:var(--amber)}
+.panel h2{font-size:18px;margin:0 0 8px}.recommend{background:#f0f6ff;border:1px solid #d9e7ff;border-radius:13px;padding:14px;margin-top:14px}.recommend strong{display:block;margin-bottom:5px}.recommend p{font-size:13px;line-height:1.6;color:#52647b;margin:0}
+.map{height:180px;border-radius:14px;background:linear-gradient(135deg,#e9eef5,#dfe8f2);position:relative;overflow:hidden;margin:12px 0 18px;display:grid;place-items:center;color:#52647b;text-align:center;padding:20px}
+.map:before,.map:after{content:"";position:absolute;background:#fff9;transform:rotate(-22deg);width:130%;height:15px;top:48%;left:-10%}.map:after{transform:rotate(32deg);height:10px;top:25%}.map span{z-index:1;background:#fff;padding:9px 12px;border-radius:9px;font-size:12px;box-shadow:0 2px 8px #0001}
+footer{max-width:1120px;margin:26px auto 40px;padding:0 22px;color:#8290a1;font-size:11px;line-height:1.7}
+.empty{padding:28px;text-align:center;color:var(--muted);background:white;border:1px dashed var(--line);border-radius:14px}
+@media(max-width:760px){main{margin:20px auto}.hero{padding:25px 20px}.search{flex-direction:column}.search button{padding:15px}.metrics{gap:8px}.metric{padding:13px}.metric strong{font-size:18px}.content{grid-template-columns:1fr}.parking-card{padding:13px}.availability{font-size:12px}}
+</style>
+</head>
+<body>
+<header><div class="brand">Find<span>Park</span></div><div class="tag">SMART PARKING FINDER</div></header>
+<main>
+<section class="hero">
+<div class="eyebrow">PARKING, BEFORE YOU ARRIVE</div>
+<h1>도착하기 전에,<br>주차할 곳을 먼저 찾으세요.</h1>
+<p>목적지 주변 주차장과 빈자리 정보를 확인하고, 대체 주차장까지 한 번에 찾아보세요.</p>
+<form class="search" id="searchForm"><input id="destination" placeholder="목적지를 입력하세요 (예: 한남대학교)" value="한남대학교" aria-label="목적지"><button type="submit">주차장 찾기</button></form>
+<div class="demo-note">※ 현재 화면은 서비스 기능 확인을 위한 데모입니다. 주차장·잔여면 데이터는 실제 실시간 정보가 아닙니다.</div>
+</section>
+<section class="metrics">
+<div class="metric"><small>검색 목적지</small><strong id="destMetric">한남대학교</strong></div>
+<div class="metric"><small>주변 주차장</small><strong>3곳</strong></div>
+<div class="metric"><small>추천 대안</small><strong>1곳</strong></div>
+</section>
+<div class="content">
+<section>
+<div class="section-head"><h2>주변 주차장</h2><span class="muted">거리순 · 데모 정보</span></div>
+<div class="cards" id="parkingList">
+<article class="parking-card"><div class="spot">P</div><div class="info"><h3>한남대학교 교내 주차장</h3><p>목적지 인근 · 도보 약 2분<br>운영 정보 확인 필요</p></div><div class="availability full">혼잡 예시</div></article>
+<article class="parking-card"><div class="spot">P</div><div class="info"><h3>대전대학교 주차장</h3><p>주변 대체 주차장 예시 · 도보/차량 경로 확인 필요<br>운영 정보 확인 필요</p></div><div class="availability available">여유 예시</div></article>
+<article class="parking-card"><div class="spot">P</div><div class="info"><h3>인근 공영주차장</h3><p>주변 주차장 예시 · 요금 및 운영시간 확인 필요<br>실시간 정보 미제공</p></div><div class="availability unknown">정보 없음</div></article>
+</div>
+</section>
+<aside class="panel">
+<h2>대체 주차장 추천</h2><div class="muted">주차 공간이 부족할 때 다른 선택지를 제안합니다.</div>
+<div class="map"><span>지도 연동 예정<br>목적지 주변 주차장 표시 영역</span></div>
+<div class="recommend"><strong>추천 대안 · 인근 대체 주차장</strong><p>현재는 데모 추천 결과입니다. 실제 서비스에서는 잔여 주차면, 목적지와의 거리, 요금, 운영 여부 및 정보 갱신 시점을 기준으로 추천합니다.</p></div>
+</aside>
+</div>
+</main>
+<footer>FindPark MVP · 제작자 정충원 (20212025)<br>본 웹앱은 기능 시연용 프로토타입입니다. 실제 실시간 주차 정보, 지도 및 경로 안내는 공공데이터/API와 지도 서비스 연동 후 제공됩니다. 정보가 제공되지 않는 시설의 잔여면을 임의로 표시하지 않습니다.</footer>
+<script>
+const form=document.getElementById('searchForm');
+form.addEventListener('submit',e=>{e.preventDefault();const v=document.getElementById('destination').value.trim();if(!v){alert('목적지를 입력해 주세요.');return;}document.getElementById('destMetric').textContent=v;document.querySelector('.map span').innerHTML=v+' 주변<br>지도 연동 예정';document.querySelector('.section-head .muted').textContent='검색어: '+v+' · 데모 결과';});
+</script>
+</body></html>
